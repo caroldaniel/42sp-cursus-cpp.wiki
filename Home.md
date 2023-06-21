@@ -20,7 +20,7 @@ For CPP, we will use exclusively C++98, which refers to the C++ programming lang
 
 Object-Oriented Programming (OOP) revolves around several key concepts that enable code organization, reusability, and flexibility. 
 
-1. Classes and Objects
+## Classes and Objects
 Classes serve as blueprints or templates for creating objects. They encapsulate data (attributes) and behavior (methods) into a single unit.
 
 ```cpp
@@ -40,7 +40,7 @@ double area = myCircle.calculateArea();
 
 In this example, the `Circle` class represents a geometric shape. The radius attribute stores the radius of the circle, and the `calculateArea()` method calculates the area of the circle using the radius attribute.
 
-2. Encapsulation
+## Encapsulation
 Encapsulation is the bundling of data and related behavior within a class. It hides the internal details of an object and provides a public interface for interacting with the object.
 
 ```cpp
@@ -65,7 +65,7 @@ double balance = account.getBalance();
 
 In this example, the `BankAccount` class encapsulates the balance attribute and provides public methods (`deposit()` and `getBalance()`) to interact with it. Encapsulation ensures that the balance is accessed and modified through controlled methods, maintaining data integrity.
 
-3. Inheritance
+## Inheritance
 Inheritance allows the creation of new classes (derived classes) based on existing classes (base classes). The derived classes inherit properties and behaviors from the base classes, promoting code reuse and establishing hierarchical relationships.
 
 ```cpp
@@ -93,7 +93,7 @@ cat.purr();        // Output: "Purrr..."
 
 In this example, the `Animal` class serves as the base class, providing a common `makeSound()` method. The Cat class is derived from Animal using the public keyword. It inherits the `makeSound()` method and adds its own unique method, `purr()`.
 
-4. Polymorphism
+## Polymorphism
 Polymorphism allows objects of different classes to be treated as objects of a common base class. It enables methods to be called on objects dynamically at runtime, based on their actual object type.
 
 ```cpp
