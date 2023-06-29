@@ -252,7 +252,7 @@ In the example above, the constructor takes parameters n and a to initialize the
 * **Error Handling and Exception Handling**: Properly handle errors and exceptions to prevent program crashes or undefined behavior. Use try-catch blocks to catch and handle exceptions gracefully.
 
 ## Commonly Used Libraries
-### `**string**` Library
+### `string` Library
 The string library provides a powerful set of functions and operations for working with strings in C++. Here are some examples:
 
 * **String Declaration and Manipulation**:
@@ -265,11 +265,13 @@ str += " Welcome";  // String concatenation
 std::cout << str << std::endl;  // Output: Hello, World! Welcome
 
 int length = str.length();  // Get string length
+
 ```
+
 
 * **String Input and Output**:
 
-````cpp
+```cpp
 std::string name;
 std::cout << "Enter your name: ";
 std::cin >> name;  // Read user input into the string
@@ -277,7 +279,7 @@ std::cin >> name;  // Read user input into the string
 std::cout << "Hello, " << name << "!" << std::endl;
 ```
 
-### `**iostream**` Library
+### `iostream` Library
 The iostream library provides input and output operations in C++. Here are some examples:
 
 * **Standard Output**:
