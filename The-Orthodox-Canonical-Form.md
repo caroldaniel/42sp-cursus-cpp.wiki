@@ -1,55 +1,82 @@
-**The Orthodox Canonical Form** (also known as the Rule of Three or Rule of Five) is an extension of the canonical form in C++ classes. In addition to the constructor, copy constructor, copy assignment operator, and destructor, the Orthodox Canonical Form includes the move constructor and move assignment operator.
+In C++98, the term **Orthodox Canonical Form** refers to a set of guidelines for designing classes that adhere to certain conventions. These guidelines help ensure consistency and clarity in the implementation of the class. The orthodox canonical form includes the following elements:
 
-The Orthodox Canonical Form ensures that a class properly handles resource management, including ownership transfer and efficient move semantics. It is particularly relevant when dealing with dynamically allocated resources, such as memory allocated with new or file handles.
+## Default constructor:
 
-The inclusion of the move constructor and move assignment operator allows for the efficient transfer of resources from one object to another, avoiding unnecessary copying and improving performance in certain scenarios. This is especially useful when dealing with large objects or objects that manage limited resources.
+A default constructor initializes an object of the class with default values.
+It takes no parameters or has all parameters with default values.
 
-Here is an example of a class MyClass with the Orthodox Canonical Form implemented:
-
+Example:
 ```cpp
 class MyClass {
 public:
-    // Default constructor
-    MyClass();
-
-    // Copy constructor
-    MyClass(const MyClass& other);
-
-    // Copy assignment operator
-    MyClass& operator=(const MyClass& other);
-
-    // Move constructor
-    MyClass(MyClass&& other);
-
-    // Move assignment operator
-    MyClass& operator=(MyClass&& other);
-
-    // Destructor
-    ~MyClass();
-
-    // Other member functions and data members...
+  MyClass() {
+    // Default constructor implementation
+  }
 };
 ```
 
-By following the Orthodox Canonical Form, you ensure that your class properly manages resources, supports efficient move semantics, and provides a consistent and expected behavior for object construction, copying, assignment, and destruction. This promotes good coding practices and helps prevent resource leaks, unnecessary copying, and performance bottlenecks.
+## Copy constructor:
 
-## Constructors:
+A copy constructor creates a new object by copying the values of another object of the same class.
+It has a single parameter of the class type (by const reference).
 
-* **Default constructor**: Creates an object of the class with no arguments.
-* **Copy constructor**: Creates a new object by copying the contents of an existing object of the same class.
-* **Move constructor**: Creates a new object by efficiently moving the resources from an existing object of the same class.
+Example:
+```cpp
+class MyClass {
+public:
+  MyClass(const MyClass& other) {
+    // Copy constructor implementation
+  }
+};
+```
 
-## Destructors:
+## Copy assignment operator:
 
-* **Destructor**: Performs cleanup and resource deallocation when an object of the class goes out of scope or is explicitly destroyed.
+The copy assignment operator assigns the values of one object to another object of the same class.
+It returns a reference to the object being assigned to (MyClass&).
+It takes a single parameter of the class type (by const reference).
 
-## Assignment Operators:
+Example:
+```cpp
+class MyClass {
+public:
+  MyClass& operator=(const MyClass& other) {
+    // Copy assignment operator implementation
+    return *this;
+  }
+};
+```
 
-* **Copy assignment operator**: Assigns the contents of an existing object of the same class to another object of the same class.
-* **Move assignment operator**: Assigns the contents of an existing object by efficiently moving the resources from another object of the same class.
+## Destructor:
 
-The purpose of **constructors** and **destructors** is to properly initialize and release resources associated with an object, respectively. Constructors create objects with valid initial states, and destructors clean up any resources allocated by the object during its lifetime.
+The destructor is responsible for cleaning up resources allocated by the object.
+It has the same name as the class, preceded by a tilde (~).
+It takes no parameters and has no return type (not even void).
 
-The **assignment operators** allow objects to be copied or moved from one instance to another. Copy assignment operators create a copy of the object, ensuring that both objects have independent copies of their resources. Move assignment operators efficiently transfer ownership of resources from one object to another, avoiding unnecessary copying and improving performance.
+Example:
+```cpp
+class MyClass {
+public:
+  ~MyClass() {
+    // Destructor implementation
+  }
+};
+```
 
-By implementing these attributes in the Orthodox Canonical Form, you ensure that your class behaves consistently, follows good resource management practices, and provides proper support for object construction, copying, assignment, and destruction.
+## Additional member functions:
+
+These are the other member functions specific to the class, depending on its requirements.
+
+Example:
+```cpp
+class MyClass {
+public:
+  void someFunction() {
+    // Member function implementation
+  }
+};
+```
+
+The orthodox canonical form is a design guideline that helps ensure consistent and understandable class implementations. It promotes the use of common member function names and idioms, making the code more readable and maintainable. Following this form also allows the class to integrate well with other C++ language features and standard library components.
+
+It's important to note that these guidelines are specific to C++98 and may not include more modern C++ features or idioms. As the language has evolved, newer best practices and design patterns have emerged.
