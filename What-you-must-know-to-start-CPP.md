@@ -218,8 +218,71 @@ person1.displayInfo();
 ```
 In the example above, we assign values to the name and age member variables of `**person1**` and call the `**displayInfo()**` member function.
 
-### Encapsulation and Data Hiding
-One of the key features of classes is encapsulation, which refers to the bundling of data and functions within a class. By default, in C++, class members are private, meaning they can only be accessed from within the class. However, you can use access specifiers (public, private, protected) to control the visibility and accessibility of members. This allows you to hide the internal implementation details and provide a clear interface for interacting with the class.
+### Encapsulation and Class Member Access Modifiers
+Encapsulation is a fundamental concept in object-oriented programming that promotes the bundling of data and methods into a single unit known as a class. It enables the class to control the access and manipulation of its internal data, providing a level of abstraction and protecting the integrity of the data.
+
+In C++, encapsulation is achieved through the use of access modifiers, namely `public`, `protected`, and `private`. They are keywords that control the accessibility of class members (variables and functions) from different parts of the program. These access modifiers determine whether a member can be accessed by code within the same class, derived classes, or external code.
+
+#### Public:
+
+Members declared as public are accessible from any part of the program, including outside the class.
+Public members can be accessed by objects of the class, derived classes, and any external code that has access to the object.
+
+Example:
+```cpp
+class MyClass {
+public:
+  int publicVar;
+  void publicFunc();
+};
+```
+
+#### Protected:
+
+Members declared as protected are accessible from the same class and derived classes, but not from external code.
+Protected members can be accessed by the class itself, any derived classes, and friend functions or classes.
+
+Example:
+```cpp
+class MyBaseClass {
+protected:
+  int protectedVar;
+  void protectedFunc();
+};
+
+class MyDerivedClass : public MyBaseClass {
+  void someFunction() {
+    protectedVar = 42; // Accessing protected member
+    protectedFunc();  // Accessing protected member function
+  }
+};
+```
+
+#### Private:
+
+Members declared as private are accessible only from within the same class. They are not accessible from derived classes or external code.
+Private members are used for internal implementation details that should not be exposed or modified from outside the class.
+
+Example:
+```cpp
+class MyClass {
+private:
+  int privateVar;
+  void privateFunc();
+
+public:
+  void someFunction() {
+    privateVar = 42; // Accessing private member
+    privateFunc();  // Accessing private member function
+  }
+};
+```
+
+By default, if no access specifier is explicitly mentioned, the members are considered private.
+
+The access modifiers provide control over encapsulation and information hiding in classes. They help enforce the principle of encapsulation by allowing the class to define its interface (public members) and hide its implementation details (private and protected members). This ensures better code organization, data integrity, and improved maintainability.
+
+It's important to choose appropriate access modifiers for class members based on the desired level of encapsulation and the intended usage of the class by other code. By carefully controlling access to class members, you can create more robust and maintainable code.
 
 ### Class Constructors and Destructors
 Classes can have special member functions called constructors and destructors. Constructors are used to initialize objects when they are created, while destructors are used to clean up resources when objects are destroyed. Here's an example of a constructor:
