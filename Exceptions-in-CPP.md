@@ -87,7 +87,10 @@ int main() {
 In this example, `exampleFunction` throws a `std::runtime_error`, which is then caught in the appropriate catch block. The catch blocks for `std::logic_error` and `std::exception` demonstrate how you can catch more general exception types if needed.
 
 # Creating Custom Exceptions
-You can create your own exception classes by deriving them from `std::exception` or its subclasses.
+Standard exception classes like std::runtime_error and std::logic_error are versatile, but they might not always capture the exact nature of errors specific to your program. By creating custom exceptions, you can provide more meaningful error messages and unique handling for different situations.
+
+## Creating a Custom Exception Class
+To create a custom exception within a specific class, you need to define a new exception class that derives from `std::exception` or one of its subclasses. This allows you to provide additional context and behavior to your exceptions.
 
 ```cpp
 #include <stdexcept>
