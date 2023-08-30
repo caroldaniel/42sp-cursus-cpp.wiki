@@ -134,8 +134,8 @@ Here are some common types of literals in C++:
 * **Pointer Literals**
 > The `nullptr` keyword represents a null pointer value.
 * **User-Defined Literals**
-**C++11** introduced the concept of user-defined literals, which allow you to define your own custom syntax for literals of specific types. These literals are invoked by using an underscore followed by the literal's name.
-Example of a user-defined literal:
+> **C++11** introduced the concept of user-defined literals, which allow you to define your own custom syntax for literals of specific types. These literals are invoked by using an underscore followed by the literal's name.
+> Example of a user-defined literal:
 ```cpp
 constexpr long double operator"" _deg(long double deg) {
     return deg * 3.141592 / 180.0;
