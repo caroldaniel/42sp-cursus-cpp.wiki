@@ -113,3 +113,38 @@ int* mutablePtr = const_cast<int*>(&constValue); // Removing constness
 ```
 
 Remember that while explicit casting operators provide control over type conversions, using them inappropriately can lead to errors and undefined behavior. Choose the appropriate casting operator based on the specific conversion you need and the type safety you want to maintain in your code.
+
+# Literals
+In C++, a **literal** refers to a notation used to represent fixed values in the source code. These values can be of various types, such as integers, floating-point numbers, characters, strings, and more. Literals provide a straightforward way to specify constant values directly in your code without needing to compute or evaluate them.
+
+Here are some common types of literals in C++:
+
+* **Integer Literals**
+> Example: 42, -123, 0x1A (hexadecimal), 077 (octal)
+* **Floating-Point Literals**
+> Example: 3.14, -0.001, 1.0e-5
+* **Character Literals**
+> Represented within single quotes ('').
+> Example: 'A', '7', '\n' (newline character), '%'
+* **String Literals**
+> Represented within double quotes ("").
+> Example: "Hello, World!", "C++ programming"
+* **Boolean Literals**
+> Represented as true or false.
+* **Pointer Literals**
+> The `nullptr` keyword represents a null pointer value.
+* **User-Defined Literals**
+**C++11** introduced the concept of user-defined literals, which allow you to define your own custom syntax for literals of specific types. These literals are invoked by using an underscore followed by the literal's name.
+Example of a user-defined literal:
+```cpp
+constexpr long double operator"" _deg(long double deg) {
+    return deg * 3.141592 / 180.0;
+}
+
+int main() {
+    long double angle_rad = 90.0_deg; // Calling the user-defined literal
+    return 0;
+}
+```
+
+Literals play a fundamental role in programming, as they enable you to provide constant values directly in your code. They make the code more readable and reduce the need for manually calculating or converting values. However, it's important to use literals judiciously and avoid magic numbers (unexplained constants) in your code to enhance its maintainability and clarity.
