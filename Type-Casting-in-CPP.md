@@ -120,12 +120,23 @@ In C++, a **literal** refers to a notation used to represent fixed values in the
 Here are some common types of literals in C++:
 
 * **Integer Literals**
-> Example: 42, -123, 0x1A (hexadecimal), 077 (octal)
+> Int literals are whole numbers without a fractional part.
+> Examples: `42`, `-123`, `0`
 * **Floating-Point Literals**
-> Example: 3.14, -0.001, 1.0e-5
+> Float literals are used to represent single-precision floating-point numbers.
+> They can have a fractional part and can be followed by f or F to indicate it's a float.
+> Examples: `3.14f`, `-0.001f`, `1.0f`
+* **Double Literals**
+> Double literals are used to represent double-precision floating-point numbers.
+> They can have a fractional part, and they're the default type for floating-point literals without a suffix.
+> Examples: `3.14`, `-0.001`, `1.0`
+
+For float and double literals, you can omit the f or F suffix, and C++ will treat the literal as a double by default. If you add the f or F suffix, it explicitly indicates a float literal.
+
 * **Character Literals**
-> Represented within single quotes ('').
-> Example: 'A', '7', '\n' (newline character), '%'
+> Char literals are represented within single quotes ''. 
+> They can represent a single character.
+> Examples: `'a'`, `'5'`, `'%'`
 * **String Literals**
 > Represented within double quotes ("").
 > Example: "Hello, World!", "C++ programming"
